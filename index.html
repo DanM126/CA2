@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Linking the custom 'Schoolbell' font from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Schoolbell&display=swap" rel="stylesheet">
+  
+  <meta charset="UTF-8">
+  <title>OurSolar System</title>
+  <!-- Linking the external CSS file to style the webpage -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Solar System</h1>
+
+<div class="solar-system">
+  <!-- The Sun planet div that triggers a function to go to the Sun -->
+  <div class="sun" onclick="goToPlanet('sun')"><span>Sun</span></div>
+
+  <!-- Orbit and Mercury planet -->
+  <div class="orbit mercury">
+    <div class="planet mercury-color" onclick="goToPlanet('mercury')">
+      <span>Mercury</span>
+    </div>
+  </div>
+
+  <!-- Orbit and Venus planet -->
+  <div class="orbit venus">
+    <div class="planet venus-color" onclick="goToPlanet('venus')">
+      <span>Venus</span>
+    </div>
+  </div>
+
+  <!-- Orbit and Earth planet -->
+  <div class="orbit earth">
+    <div class="planet earth-color" onclick="goToPlanet('earth')">
+      <span>Earth</span>
+    </div>
+  </div>
+
+  <!-- Orbit and Mars planet -->
+  <div class="orbit mars">
+    <div class="planet mars-color" onclick="goToPlanet('mars')">
+      <span>Mars</span>
+    </div>
+  </div>
+
+  <!-- Orbit and Jupiter planet -->
+  <div class="orbit jupiter">
+    <div class="planet jupiter-color" onclick="goToPlanet('jupiter')">
+      <span>Jupiter</span>
+    </div>
+  </div>
+
+  <!-- Orbit and Saturn planet -->
+  <div class="orbit saturn">
+    <div class="planet saturn-color" onclick="goToPlanet('saturn')">
+      <span>Saturn</span>
+    </div>
+  </div>
+
+  <!-- Orbit and Uranus planet -->
+  <div class="orbit uranus">
+    <div class="planet uranus-color" onclick="goToPlanet('uranus')">
+      <span>Uranus</span>
+    </div>
+  </div>
+
+  <!-- Orbit and Neptune planet -->
+  <div class="orbit neptune">
+    <div class="planet neptune-color" onclick="goToPlanet('neptune')">
+      <span>Neptune</span>
+    </div>
+  </div>
+
+  <!-- Orbit and Pluto planet (though it's a dwarf planet, still here) -->
+  <div class="orbit pluto">
+    <div class="planet pluto-color" onclick="goToPlanet('pluto')">
+      <span>Pluto</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- Linking the external JavaScript file to handle planet navigation -->
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: Arial;
+  overflow: hidden;
+}
+
+/* STAR BACKGROUND () */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  background: black;
+}
+
+body::after {
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1.5px, transparent 1.5px),
+    radial-gradient(white 2px, transparent 2px);
+
+  background-size: 120px 120px, 180px 180px, 240px 240px, 320px 320px;
+  background-position: 0 0, 60px 80px, 120px 160px, 200px 240px;
+  opacity: 0.85;
+}
+
+/* layout */
+.container {
+  display: flex;
+  padding: 20px;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/*  planet images */
+.left img {
+  width: 1208px;
+  height: 1208px;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+/* right panel */
+.right {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* back button */
+.back-btn {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid white;
+  border-radius: 6px;
+  z-index: 2;
+}
+
+.back-btn:hover {
+  background: white;
+  color: black;
+}
+
+/* size comparison */
+.size-box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.earth {
+  width: 40px;
+  height: 40px;
+  background: blue;
+  border-radius: 50%;
+}
+
+.planet-size {
+  background: red;
+  border-radius: 50%;
+}
+
+/* thermometer */
+.thermometer {
+  width: 30px;
+  height: 150px;
+  border: 2px solid white;
+}
+
+#tempFill {
+  width: 100%;
+  height: 0%;
+  background: red;
+}
+/* CHALK FONT  */
+#description {
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}

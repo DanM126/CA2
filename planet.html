@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Planet Info</title>
+  <link rel="stylesheet" href="planet.css">
+</head>
+<body>
+<!-- Back button to navigate to the Solar System page -->
+<a href="index.html" class="back-btn">← Back to Solar System</a>
+
+<div class="container">
+
+  <div class="left">
+   <!-- Image of the planet will be displayed here -->
+    <img id="planetImage" src="" alt="planet">
+  </div>
+
+  <div class="right">
+ <!-- Display the planet's name dynamically -->
+    <h1 id="planetName"></h1>
+
+    <h3>How long it would take to get there by car </h3>
+     <!-- Display distance and travel time dynamically -->
+    <p id="distance"></p>
+
+    <h3>Size of the planet (red) compaired to Earth (blue)</h3>
+    <!-- Show the size of the planet in comparison to Earth -->
+    <div class="size-box">
+      <div class="earth"></div>
+      <div id="planetSize" class="planet-size"></div>
+    </div>
+
+    <h3>Temperature</h3>
+    <div class="thermometer">
+      <div id="tempFill"></div>
+    </div>
+
+    <h3>About</h3>
+    <p id="description"></p>
+
+  </div>
+
+</div>
+
+<!-- info  -->
+<script>
+const data = {
+  sun: {
+    size: 8
+    ,
+    temp: 5500,
+    distance: "It would take over 37 million days to get to the Sun by car.",
+    img: "download.jpg",
+    desc: "The Sun is an amazing star at the center of our solar system, and it’s the reason we have light, heat, and life on Earth! It’s huge, about 109 times wider than Earth, and could fit around 1.3 million Earths inside of it! The Sun’s surface temperature is around 10,000 degrees Fahrenheit (5,500 degrees Celsius), but the core is way hotter, reaching temperatures of about 27 million degrees Fahrenheit (15 million degrees Celsius)! It’s made up mostly of hydrogen, which is turning into helium in a process called nuclear fusion, releasing energy that we see as sunlight. This energy travels through space and takes about 8 minutes and 20 seconds to reach us here on Earth. Even though the Sun looks yellow from Earth, it actually gives off all colors of light, but the atmosphere scatters blue light more, making it look yellow to us. The Sun is not only a source of energy, but it also affects space weather. It has solar flares, which are bursts of energy that can cause disruptions in satellite communications, power grids, and even astronauts’ safety. The Sun is also constantly sending out a solar wind, which is a stream of charged particles, and this can create the beautiful auroras (Northern and Southern Lights) we see near the poles. The Sun is about 4.6 billion years old, and it’s halfway through its life cycle. In about 5 billion years, it will use up all its fuel and turn into a red giant before shrinking into a white dwarf, which is a much smaller, cooler star. So, while we rely on the Sun every day, it’s going to have a big transformation long after we’re gone!"
+  },
+
+  mercury: {
+    size: 0.38,
+    temp: 167,
+    distance: "It would take over 36 million days to get to Mercury by car.",
+    img: "https://solarsystem.nasa.gov/system/feature_items/images/18_mercury_new.png",
+    desc: "Mercury is the speedster of the Solar System, racing around the Sun faster than any other planet. A year on Mercury lasts just 88 Earth days, which means it has lots of birthdays! But don’t get too excited about living there—it’s one of the most extreme places imaginable. During the day, temperatures can soar to about 430°C (hot enough to melt some metals), while at night it can drop to around -180°C. That’s because Mercury has almost no atmosphere to trap heat. If you stood on Mercury’s surface (with a very advanced space suit), the Sun would look about three times larger than it does from Earth, blazing silently in a black sky with no clouds, no wind, and no sound at all. It’s like standing in a giant cosmic oven that turns off every night."
+  },
+
+  venus: {
+    size: 0.95,
+    temp: 464,
+    distance: "261 million km, It would take 10 million days to get to Venus by car.",
+    img: "https://solarsystem.nasa.gov/system/feature_items/images/27_venus_jg.png",
+    desc: "Venus is often called Earth’s “evil twin,” but in a dramatic, over-the-top way. It’s almost the same size as Earth, but everything else is wildly different. Venus has a thick, toxic atmosphere made mostly of carbon dioxide, with clouds of sulfuric acid. These clouds trap heat like a giant blanket, making Venus the hottest planet in the Solar System—even hotter than Mercury, reaching around 465°C everywhere, day or night. If you could stand on Venus (which you really, really can’t without being instantly crushed and melted), the sky would look a glowing yellowish-orange haze, and the pressure would feel like being 900 meters underwater on Earth. Even rocks there are hot enough to glow faintly. Venus is like a planet that turned its thermostat up and broke the dial."
+  },
+
+  earth: {
+    size: 1,
+    temp: 15,
+    distance: "Your already here silly",
+    img: "https://solarsystem.nasa.gov/system/feature_items/images/17_earth.png",
+    desc: "Earth, our home, is the only known planet with life, which already makes it pretty special. It has oceans, mountains, deserts, forests, and weather that changes every day. From space, Earth looks like a blue marble swirled with white clouds, thanks to its atmosphere and vast oceans. What makes Earth even more amazing is its balance: it’s not too hot, not too cold, and it has liquid water—something that seems to be very rare in the universe. Earth also has a protective magnetic field that shields us from harmful solar radiation, like an invisible superhero force field. And unlike other planets, Earth has billions of living creatures constantly interacting, building cities, exploring oceans, and even launching rockets into space to study everything else around us."
+  },
+
+  mars: {
+    size: 0.53,
+    temp: -65,
+    distance: "225 million km, It would take 56 million days to get to Mars by car.",
+    img: "Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png",
+    desc: "Mars is the planet most like a sci-fi desert world. It’s covered in red dust rich in iron oxide (basically rust), which is why it glows rusty-orange in the sky. Mars has the largest volcano in the Solar System, Olympus Mons, which is about three times taller than Mount Everest. It also has a canyon system called Valles Marineris that’s so huge it would stretch across the entire United States. Mars used to have rivers and lakes long ago, and scientists have found signs that water once flowed there. Today, it’s cold and dry, but it still has weather like dust storms that can cover the entire planet for weeks. Mars even has seasons, polar ice caps, and sunsets that look blue instead of red—because of how the dust scatters light. It’s like a frozen desert planet waiting for explorers."
+  },
+
+  jupiter: {
+    size: 11,
+    temp: -110,
+    distance: "778 million km,It would take 193.6 million days to get to Jupiter by car.",
+    img: "Jupiter_OPAL_2024.png",
+    desc: "Jupiter is the giant of the Solar System, so big that more than 1,300 Earths could fit inside it. It doesn’t even have a solid surface—you would just fall deeper into thick clouds if you tried to land. Jupiter is famous for its Great Red Spot, a gigantic storm that has been raging for hundreds of years and is larger than Earth itself. The planet is made mostly of hydrogen and helium, like a mini star that never quite ignited. It also has incredibly strong gravity and a powerful magnetic field. Jupiter has at least 90 moons, including Ganymede, the largest moon in the Solar System, which is even bigger than the planet Mercury. If Jupiter had a personality, it would be a loud, chaotic giant constantly swirling with storms, lightning, and mystery."
+  },
+
+  saturn: {
+    size: 9,
+    temp: -140,
+    distance: "1.4 billion km, It would take 355.2 million days to get to Saturn by car.",
+    img: "https://solarsystem.nasa.gov/system/feature_items/images/28_saturn.png",
+    desc: "Saturn is the Solar System’s show-off, famous for its stunning rings. These rings are made of ice, rock, and dust, and they stretch out so far that they would barely fit between Earth and the Moon. From a distance, Saturn looks like a glowing golden planet wearing a shimmering crown. But it’s not just pretty—it’s also a gas giant like Jupiter, with powerful winds that can reach over 1,600 km/h, faster than most jet planes. Saturn has dozens of moons, including Titan, which is one of the most interesting moons in the Solar System because it has lakes and rivers—but made of liquid methane instead of water. Imagine a world where it rains gasoline-like liquid and still has seasons and weather cycles. Saturn feels like the Solar System’s magical, elegant mystery."
+  },
+
+  uranus: {
+    size: 4,
+    temp: -195,
+    distance: "2.9 billion km, It would take 720 million days to get to Uranus by car.",
+    img: "Uranus_Voyager2_color_calibrated.png",
+    desc: "Uranus is one of the weirdest planets because it spins almost completely on its side, like it got knocked over long ago. This means its seasons are extreme—each pole gets about 42 years of continuous sunlight or darkness at a time. Uranus is an ice giant, meaning it’s made of icy materials like water, ammonia, and methane, which give it a pale blue-green color. It also has faint rings and over 25 moons. One of the strangest things about Uranus is that it’s incredibly cold, even though it’s not the farthest planet (Neptune is). Scientists think something massive may have collided with it long ago, tipping it over like a spinning top. It’s like the sideways planet that never quite recovered from a cosmic accident."
+  },
+
+  neptune: {
+    size: 3.9,
+    temp: -200,
+    distance: "4.5 billion km, It would take 1.08 billion days to get to Neptune by car.",
+    img: "https://solarsystem.nasa.gov/system/feature_items/images/30_neptune.png",
+    desc: "Neptune is the farthest official planet from the Sun, and it’s a deep, stormy blue world with some of the fastest winds in the Solar System—up to 2,100 km/h. That’s faster than most fighter jets by a huge margin. Neptune is another ice giant, but it’s not calm at all; it has raging storms, including dark spots similar to Jupiter’s Great Red Spot, but they appear and disappear over time. Because it’s so far from the Sun, Neptune is extremely cold and very dark, with sunlight being about 900 times weaker than on Earth. Even so, it’s a dynamic, active world full of motion and energy. It also has a moon called Triton, which is unusual because it orbits Neptune backwards, suggesting it was captured from somewhere else in the Solar System long ago."
+  },
+
+  pluto: {
+    size: 0.18,
+    temp: -225,
+    distance: "5.9 billion km, It would take 1.48 billion days to get to Pluto by car, now thats quite a long road trip, right?.",
+    img: "DoZSMXF87kCuzbymsuEFHo.jpg",
+    desc: "Pluto is the famous “dwarf planet” that still captures everyone’s imagination. It used to be called the ninth planet, but now it’s classified as a dwarf planet because it shares its orbital neighborhood with other icy objects in the Kuiper Belt. Pluto is small—smaller than Earth’s Moon—but it has a surprisingly complex surface with mountains made of water ice, plains of frozen nitrogen, and even possible ice volcanoes. Its sky can turn blue, and it has five moons, including Charon, which is so large compared to Pluto that the two actually orbit each other like a double system. Pluto is cold, distant, and mysterious, like a tiny frozen world at the edge of the Solar System that refuses to be forgotten."
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const planet = params.get("planet");
+
+const p = data[planet];
+
+if (p) {
+  document.getElementById("planetName").innerText = planet.toUpperCase();
+  document.getElementById("distance").innerText = p.distance;
+  document.getElementById("description").innerText = p.desc;
+  document.getElementById("planetImage").src = p.img;
+
+  document.getElementById("planetSize").style.width = (40 * p.size) + "px";
+  document.getElementById("planetSize").style.height = (40 * p.size) + "px";
+
+  let tempHeight = Math.min(100, (p.temp + 200) / 5);
+  document.getElementById("tempFill").style.height = tempHeight + "%";
+}
+</script>
+
+</body>
+</html>
